@@ -126,19 +126,24 @@
   .scard:last-child { margin-bottom:0; }
   .scard::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(520px 320px at 100% 0,var(--tint),transparent 70%); }
   .scard:hover { transform:translateY(-5px); border-color:var(--accent); }
-  .s1 { --i:0; --tint:rgba(52,70,214,.16); grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); }
+  .s1 { --i:0; --tint:rgba(52,70,214,.16); grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
   .s2 { --i:1; --tint:rgba(255,106,61,.20); grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); }
-  .s3 { --i:2; --tint:rgba(20,184,166,.22); grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
-  .s3 .n { font-size:clamp(72px,9.5vw,150px) !important; white-space:nowrap; }
+  .s3 { --i:2; --tint:rgba(20,184,166,.22); grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+  .s4 { --i:3; --tint:rgba(255,106,61,.20); grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
+  .s4 .n { font-size:clamp(72px,9.5vw,150px) !important; white-space:nowrap; }
+  .scard .n.long, .case .n.long { white-space:normal; overflow-wrap:normal; }
+  .scard .n.long span { white-space:nowrap; }
+  .scard .n.long { font-size:clamp(60px,7.4vw,118px); line-height:.98; }
+  .case .n.long { font-size:clamp(56px,6vw,92px); white-space:nowrap; }
   .scard .illus { display:inline-block; }
-  [data-theme="dark"] .s1 { --tint:rgba(141,162,255,.18); } [data-theme="dark"] .s2 { --tint:rgba(255,138,99,.20); } [data-theme="dark"] .s3 { --tint:rgba(20,184,166,.22); }
+  [data-theme="dark"] .s1 { --tint:rgba(141,162,255,.18); } [data-theme="dark"] .s2 { --tint:rgba(255,138,99,.20); } [data-theme="dark"] .s3 { --tint:rgba(20,184,166,.22); } [data-theme="dark"] .s4 { --tint:rgba(255,138,99,.20); }
   .scard .mono { color:var(--accent-ink); display:block; margin-bottom:10px; }
   .scard .n { font-family:var(--display); font-weight:300; font-size:clamp(96px,13vw,200px); line-height:.9; letter-spacing:-0.05em; margin-bottom:14px; }
   .scard .n em { font-style:italic; color:var(--accent-ink); }
   .scard p { margin:0; font-size:17px; color:var(--ink-2); line-height:1.5; max-width:34ch; }
-  .s2 .n, .s3 .n { font-size:clamp(80px,11vw,170px); line-height:.9; letter-spacing:-0.05em; font-family:var(--display); font-weight:300; }
-  .s2 .n em, .s3 .n em { font-style:italic; color:var(--accent-ink); }
-  .scard .big-note { font-family:var(--display); font-style:italic; font-weight:300; font-size:clamp(22px,2.4vw,32px); line-height:1.25; color:var(--ink); max-width:24ch; }
+  .s2 .n { font-size:clamp(80px,11vw,170px); line-height:.9; letter-spacing:-0.05em; font-family:var(--display); font-weight:300; }
+  .s2 .n em, .s4 .n em { font-style:italic; color:var(--accent-ink); }
+  .scard .big-note { font-family:var(--display); font-style:italic; font-weight:300; font-size:clamp(22px,2.4vw,32px); line-height:1.25; color:var(--ink); max-width:30ch; }
 
   .cases { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin-top:110px; }
   .cases > div { display:flex; }
@@ -281,6 +286,9 @@
     .nav .brand { font-size:16px; }
     .scard { position:relative; top:auto; padding:26px 22px; grid-template-columns:1fr !important; gap:22px; margin-bottom:22px; }
     .scard .n { font-size:clamp(88px,26vw,140px); }
+    .scard .n.long { font-size:clamp(56px,17vw,96px); }
+    .s4 .n { font-size:clamp(64px,19vw,110px) !important; }
+    .case .n.long { font-size:clamp(52px,15vw,84px); }
     .hero { min-height:0; }
     .pub { grid-template-columns:52px 1fr; gap:10px; }
     .case { padding:22px; }
@@ -358,13 +366,20 @@
   <section id="highlights">
    <div class="wrap">
     <div class="lab mono">Highlights</div>
-    <h2>High-throughput analytics, <em>measured</em>.</h2>
+    <h2>Control strategy and throughput, <em>measured</em>.</h2>
     <div class="stack">
       <article class="scard s1">
+        <div class="n long">6 <em>programs</em></div>
+        <div>
+          <span class="mono">Control strategy · CSL Seqirus</span>
+          <p class="big-note">Analytical control strategy and release and stability specifications for 3 clinical and 3 platform mRNA-LNP vaccine programs, pre-IND through Phase 3.</p>
+        </div>
+      </article>
+      <article class="scard s2">
         <div>
           <span class="mono">High-throughput · CSL Seqirus</span>
           <div class="n">9<em>×</em></div>
-          <p>Monthly throughput, peaking at 1,800 tests a month (~14,500 tests over 26 months).</p>
+          <p>Monthly throughput, peaking at 1,800 tests a month (~14,500 tests over 26 months), with ~10× tests per FTE and 13% fewer staff.</p>
         </div>
         <div class="vzwrap"><figure class="curvefig">
             <span class="mono illus">Illustrative</span>
@@ -384,14 +399,14 @@
             <figcaption class="note">Illustrative curve of the throughput story. Not plotted data.</figcaption>
           </figure></div>
       </article>
-      <article class="scard s2">
-        <div class="n">10<em>×</em></div>
+      <article class="scard s3">
+        <div class="n long"><span>2 INDs</span> <em>+</em> <span>1 IMPD</span></div>
         <div>
-          <span class="mono">Team productivity</span>
-          <p class="big-note">Tests per FTE, delivered with 13% fewer staff.</p>
+          <span class="mono">Regulatory CMC · Module 3</span>
+          <p class="big-note">Wrote the analytical sections of 2 INDs and 1 IMPD, supported 5 more INDs as SME, and drafted FDA and EMA responses for BLA and MAA Module 3.</p>
         </div>
       </article>
-      <article class="scard s3">
+      <article class="scard s4">
         <div class="n">~150<em>→</em>&lt;5</div>
         <div>
           <span class="mono">GMP · Data integrity</span>
@@ -411,20 +426,7 @@
             <text class="fadein" x="496" y="130" font-size="13" fill="#2f4c9a" text-anchor="end">~95% right-first-time</text>
             <line x1="24" y1="164" x2="496" y2="164" stroke="#c5bca8"/>
           </svg><div><span class="mono">Potency / bioassay</span><div class="n">4<em>×</em></div><p>Faster flow cytometry potency: a 200-sample campaign cut from 8 months to 2, holding ~95% right-first-time.</p></div></article></div>
-      <div class="rv" style="--d:.08s"><article class="case tilt vzwrap"><svg class="vz" viewBox="0 0 320 220" role="img" aria-label="Drawing: agarose gel lanes replaced by a capillary electropherogram trace">
-            <text x="16" y="26" font-size="11" fill="#645e53" letter-spacing="1">AGAROSE GEL</text>
-            <rect x="16" y="38" width="120" height="120" fill="#1a1814"/>
-            <g fill="#e9e1cf">
-              <rect x="24" y="70" width="10" height="4"/><rect x="40" y="86" width="10" height="4"/><rect x="56" y="64" width="10" height="4"/><rect x="72" y="96" width="10" height="4"/>
-              <rect x="88" y="78" width="10" height="4"/><rect x="104" y="104" width="10" height="4"/><rect x="120" y="72" width="10" height="4"/>
-            </g>
-            <text x="76" y="180" font-size="11" fill="#3b362e" text-anchor="middle">~20 a week</text>
-            <path d="M146 98 H170" stroke="#b4532a" stroke-width="2" fill="none"/><path d="M164 92 l8 6 -8 6" stroke="#b4532a" stroke-width="2" fill="none"/>
-            <text x="184" y="26" font-size="11" fill="#645e53" letter-spacing="1">CAPILLARY</text>
-            <rect x="180" y="38" width="124" height="120" fill="#faf6ee" stroke="#c5bca8"/>
-            <path class="draw" pathLength="1" d="M186 148 H206 L212 96 L218 148 H234 L241 62 L248 148 H264 L270 112 L276 148 H298" fill="none" stroke="#2f4c9a" stroke-width="2"/>
-            <text x="242" y="180" font-size="11" fill="#2f4c9a" text-anchor="middle">200 in 2 days</text>
-          </svg><div><span class="mono">Automation · Fragment Analyzer</span><div class="n">10<em>×</em></div><p>Automated capillary electrophoresis replaced agarose gels: 200 samples in 2 days versus ~20 a week.</p></div></article></div>
+      <div class="rv" style="--d:.08s"><article class="case tilt"><div><span class="mono">Speed to IND · BridgeBio</span><div class="n long">6 <em>months</em></div><p>A new pre-IND program taken from CMC kickoff to IND-enabling tox material in 6 months.</p></div></article></div>
       <div class="rv" style="--d:.16s"><article class="case tilt vzwrap"><svg class="vz" viewBox="0 0 480 240" role="img" aria-label="Drawing: one AAV9 analytical suite transferred to three CDMOs, each passing first time">
             <circle cx="90" cy="120" r="42" fill="#2f4c9a"/>
             <text x="90" y="118" font-size="12" fill="#fff" text-anchor="middle">AAV9</text>
